@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ryan Tang</title>
+<meta name="description" content="Ryan Tang: honors in mathematics, programming and writing, research talks at the Joint Mathematics Meetings, and publications.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk/index.css">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f3f6f7; --ink:#12262e; --soft:#4b616a; --line:#c6d2d6;
+  --link:#0b6076; --hot:#c93a1e; --edge:#9fb1b8;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1b20; --ink:#e6eef0; --soft:#a0b3ba; --line:#2c3f47;
+  --link:#7cc7da; --hot:#ff8060; --edge:#4e666f;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:400 1.0625rem/1.55 "Schibsted Grotesk Variable",system-ui,sans-serif}
+main,footer{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+a{color:var(--link);text-underline-offset:.18em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+h1,h2,h3,p,ul{margin:0}
+header{display:grid;grid-template-columns:1fr 21rem;gap:3rem;align-items:center;padding:4rem 0 3.5rem}
+h1{font-size:clamp(3rem,9vw,5.5rem);line-height:.95;letter-spacing:-.04em;font-weight:750}
+header p{margin-top:1.4rem;font-size:1.25rem;line-height:1.45;max-width:29rem;color:var(--soft)}
+figure{margin:0}
+svg{display:block;width:100%;height:auto}
+.e{stroke:var(--edge);stroke-width:1.5}
+.e.on{stroke:var(--hot);stroke-width:4}
+.hit{stroke:transparent;stroke-width:16;cursor:pointer}
+.v{fill:var(--bg);stroke:var(--ink);stroke-width:2;pointer-events:none}
+.v.on{fill:var(--hot);stroke:var(--hot)}
+figcaption{font-size:.9rem;line-height:1.45;color:var(--soft);margin-top:.5rem}
+button{font:inherit;font-size:.9rem;font-weight:600;color:var(--ink);background:none;
+  border:1.5px solid var(--ink);border-radius:4px;padding:.4rem .8rem;margin-top:.8rem;cursor:pointer}
+button:hover{background:var(--ink);color:var(--bg)}
+section{border-top:2px solid var(--ink);padding:1.5rem 0 3.5rem}
+h2{font-size:1.75rem;letter-spacing:-.02em;line-height:1.2;margin-bottom:.75rem}
+.lead{color:var(--soft);max-width:38rem;margin-bottom:1rem}
+.row{display:grid;grid-template-columns:8.5rem 1fr;gap:.25rem 2rem;padding:1.15rem 0;border-top:1px solid var(--line)}
+.when{color:var(--soft);font-variant-numeric:tabular-nums}
+h3{font-size:1.2rem;line-height:1.3;font-weight:650}
+.row p{color:var(--soft);max-width:38rem;margin-top:.2rem}
+.links{margin-top:.35rem;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.2rem 1.25rem}
+footer{color:var(--soft);font-size:.9rem;padding-bottom:3rem}
+@media (max-width:46rem){
+  header{grid-template-columns:1fr;gap:2rem;padding:2.5rem 0}
+  figure{max-width:21rem}
+  .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Ryan Tang</h1>
+      <p>I do research in graph theory, combinatorics, and machine learning, and I work on engineering projects. I also write about generative AI in high schools.</p>
+    </div>
+    <figure>
+      <svg id="g" viewBox="0 0 340 320" role="img" aria-label="A graph on eight vertices with one 5-cycle highlighted"></svg>
+      <figcaption>In the complement of a minimal prime graph, every edge lies in a 5-cycle. Pick an edge to see one. (<a href="https://arxiv.org/abs/2602.01371">Paper</a>)</figcaption>
+      <button id="next" type="button">Try another edge</button>
+    </figure>
+  </header>
+
+  <section aria-labelledby="honors">
+    <h2 id="honors">Honors</h2>
+
+    <div class="row">
+      <div class="when">2025, 2026</div>
+      <div>
+        <h3>USA Mathematical Olympiad, two-time Bronze medalist</h3>
+        <p>Best rank: top 80 out of 300,000+ contestants.</p>
+        <ul class="links">
+          <li><a href="https://maa.org/wp-content/uploads/2026/05/2026-USAMO-Award-List.pdf">2026 award list</a></li>
+          <li><a href="https://maa.org/wp-content/uploads/2026/02/2025-USAMO-Awards-Winner-List.pdf">2025 award list</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2024</div>
+      <div>
+        <h3>USA Junior Mathematical Olympiad (USAJMO) qualifier</h3>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2024–25</div>
+      <div>
+        <h3>USA Mathematical Talent Search, Gold winner</h3>
+        <p>Perfect score of 75/75 in a proof-based contest.</p>
+        <ul class="links"><li><a href="https://www.usamts.org/leaderboard/?year=36">Year 36 leaderboard</a></li></ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2025</div>
+      <div>
+        <h3>USA Computing Olympiad, Gold Division qualifier</h3>
+        <p>Promoted from Silver in the January 2025 contest.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2024, 2025</div>
+      <div>
+        <h3>Scholastic Writing Awards, Silver Key and two Honorable Mentions</h3>
+        <p>Regional recognition for personal memoir, critical essay and poetry. Silver Key in 2025, Honorable Mentions in 2024.</p>
+        <ul class="links">
+          <li><a href="scholastic-2025-silver-key.pdf">2025 Silver Key certificate</a></li>
+          <li><a href="scholastic-2024-honorable-mentions.pdf">2024 Honorable Mentions</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="talks">
+    <h2 id="talks">Joint Mathematics Meetings</h2>
+    <p class="lead">Presenting author for two AMS Contributed Paper Sessions and one Pi Mu Epsilon (PME) Poster Session.</p>
+
+    <div class="row">
+      <!-- After the January 2027 talk, delete ", upcoming" on the next line. -->
+      <div class="when">2027, upcoming</div>
+      <div>
+        <h3>Track Reconstruction in a High-Occupancy Gas TPC with Time-Aware Object Condensation</h3>
+        <p>Presenting author, AMS Contributed Paper Session.</p>
+        <ul class="links"><li><a href="https://meetings.ams.org/math/jmm2027/meetingapp.cgi/Paper/71668">JMM 2027 abstract</a></li></ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2026</div>
+      <div>
+        <h3>Extendability of 1-Decomposable Complexes</h3>
+        <p>Presenting author, PME Poster Session. Joint work with Rhea Ghosal, Melody Han, Benjamin Keller, Scarlett Kerr, Justin Liu, SuHo Oh and Chloe Weng.</p>
+        <ul class="links"><li><a href="https://meetings.ams.org/math/jmm2026/meetingapp.cgi/Paper/53212">JMM 2026 abstract</a></li><li><a href="https://arxiv.org/abs/2508.04555">arXiv:2508.04555</a></li></ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2025</div>
+      <div>
+        <h3>5-Cycles in the Complement of Minimal Prime Graphs</h3>
+        <p>Presenting author, AMS Contributed Paper Session. Joint work with Micah Dorton, Ronok Ghosal, Thomas Michael Keller and Justin Yu.</p>
+        <ul class="links"><li><a href="https://meetings.ams.org/math/jmm2025/meetingapp.cgi/Paper/39810">JMM 2025 abstract</a></li><li><a href="https://arxiv.org/abs/2602.01371">arXiv:2602.01371</a></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="publications">
+    <h2 id="publications">Technical Publications</h2>
+
+    <div class="row">
+      <!-- After the March 2027 conference, delete ", upcoming" and link to IEEE Xplore. -->
+      <div class="when">2027, upcoming</div>
+      <div>
+        <h3>PEACE: Personalized Experience for Adaptive Comfort Enhancement</h3>
+        <p>Co-author. Accepted, 2027 IEEE Aerospace Conference, Big Sky, Montana, March 6–13, 2027. Paper 11.0703.</p>
+        <ul class="links"><li><a href="https://aeroconf.org/conference/digest">Conference program</a></li></ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2026</div>
+      <div>
+        <h3>Simulating Time and Spatial Variations of Wind Speed in North Atlantic Offshore Waters</h3>
+        <p>Ryan Tang and Tiffany S. Wang. Book chapter in <cite>Advances in Sustainable Energy Systems, Storage, and Conservation</cite>, edited by Philip Pong, pp. 43–51. Springer.</p>
+        <ul class="links"><li><a href="https://link.springer.com/chapter/10.1007/978-3-031-98997-1_5">Springer chapter</a></li></ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2024</div>
+      <div>
+        <h3>North Atlantic Offshore Wind Characteristics Modeling and Comparison with Field Measurements and Industry Standards</h3>
+        <p>Tiffany S. Wang and Ryan Tang. 13th International Conference on Renewable Energy Research and Applications (ICRERA), Nagasaki, Japan, November 9–13, 2024, pp. 327–333.</p>
+        <ul class="links"><li><a href="https://ieeexplore.ieee.org/document/10815354/">IEEE Xplore</a></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="policy">
+    <h2 id="policy">AI in Education</h2>
+
+    <div class="row">
+      <!-- When the paper is published, replace "Accepted" with the volume and pages, and add a link. -->
+      <div class="when">2026</div>
+      <div>
+        <h3>Tool or Temptation: Generative AI and the High School Experience</h3>
+        <p>Co-author. Accepted, <cite>The Qualitative Report</cite> (peer-reviewed journal).</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2025</div>
+      <div>
+        <h3>Lexington High School AI in Education Policy: A Proposal</h3>
+        <p>Ryan Tang. 2025 MIT AI and Education Summit, MIT RAISE Publications, July 2025.</p>
+        <ul class="links"><li><a href="https://hdl.handle.net/1721.1/163134">DSpace@MIT</a></li></ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© Ryan Tang</footer>
+
+<script>
+// A 5-cycle with three vertices duplicated: the complement of a minimal prime graph.
+// Vertices in neighbouring groups are joined; one vertex per group gives a 5-cycle.
+const sizes=[2,1,2,1,2], groups=[], pts=[], edges=[], NS="http://www.w3.org/2000/svg";
+sizes.forEach((n,g)=>{
+  const a=-Math.PI/2+g*2*Math.PI/5; groups[g]=[];
+  for(let k=0;k<n;k++){
+    const r=n===1?125:(k?82:142);
+    groups[g].push(pts.length);
+    pts.push([170+r*Math.cos(a),168+r*Math.sin(a)]);
+  }
+});
+groups.forEach((A,g)=>A.forEach(u=>groups[(g+1)%5].forEach(v=>edges.push([u,v,g]))));
+const svg=document.getElementById("g");
+function add(tag,at){const n=document.createElementNS(NS,tag);for(const k in at)n.setAttribute(k,at[k]);svg.append(n);return n}
+const seg=([u,v])=>({x1:pts[u][0],y1:pts[u][1],x2:pts[v][0],y2:pts[v][1]});
+const lines=edges.map(e=>add("line",{...seg(e),class:"e"}));
+const dots=pts.map(p=>add("circle",{cx:p[0],cy:p[1],r:7,class:"v"}));
+edges.forEach((e,i)=>{const h=add("line",{...seg(e),class:"hit"});
+  h.addEventListener("click",()=>show(i));h.addEventListener("pointerenter",()=>show(i))});
+let cur=0;
+function show(i){
+  cur=i; const [u,v,g]=edges[i];
+  const pick=groups.map((G,k)=>k===g?u:k===(g+1)%5?v:G[(i+k)%G.length]);
+  lines.forEach((l,j)=>l.classList.toggle("on",pick.includes(edges[j][0])&&pick.includes(edges[j][1])));
+  dots.forEach((d,j)=>d.classList.toggle("on",pick.includes(j)));
+}
+document.getElementById("next").onclick=()=>show((cur+5)%edges.length);
+show(0);
+</script>
+</body>
+</html>
