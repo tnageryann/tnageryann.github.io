@@ -37,7 +37,8 @@ svg{display:block;width:100%;height:auto}
 figcaption{font-size:.9rem;line-height:1.45;color:var(--soft);margin-top:.5rem}
 button{font:inherit;font-size:.9rem;font-weight:600;color:var(--ink);background:none;
   border:1.5px solid var(--ink);border-radius:4px;padding:.4rem .8rem;margin-top:.8rem;cursor:pointer}
-button:hover{background:var(--ink);color:var(--bg)}
+button:hover:enabled{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
 section{border-top:2px solid var(--ink);padding:1.5rem 0 3.5rem}
 h2{font-size:1.75rem;letter-spacing:-.02em;line-height:1.2;margin-bottom:.75rem}
 .lead{color:var(--soft);max-width:38rem;margin-bottom:1rem}
@@ -46,11 +47,23 @@ h2{font-size:1.75rem;letter-spacing:-.02em;line-height:1.2;margin-bottom:.75rem}
 h3{font-size:1.2rem;line-height:1.3;font-weight:650}
 .row p{color:var(--soft);max-width:38rem;margin-top:.2rem}
 .links{margin-top:.35rem;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.2rem 1.25rem}
+.demo{display:grid;grid-template-columns:20rem 1fr;gap:1.5rem;align-items:center;margin-top:1.25rem;max-width:42rem}
+.t{fill:var(--link);fill-opacity:.16}
+.t.out{fill:var(--hot);fill-opacity:.38}
+.de{stroke:var(--ink);stroke-width:1.75}
+.de.ok{stroke:var(--hot);stroke-width:4}
+.dv{fill:var(--ink);stroke:var(--ink);stroke-width:2;pointer-events:none}
+.dv.ok{fill:var(--hot);stroke:var(--hot)}
+.gone{opacity:.16}
+.dhit{fill:transparent;stroke:transparent;cursor:pointer}
+.status{font-size:.9rem;line-height:1.45;min-height:2.9em;margin-top:.6rem;color:var(--ink)}
+.demo button{margin-right:.4rem}
 footer{color:var(--soft);font-size:.9rem;padding-bottom:3rem}
 @media (max-width:46rem){
   header{grid-template-columns:1fr;gap:2rem;padding:2.5rem 0}
   figure{max-width:21rem}
-  .row{grid-template-columns:1fr}
+  .row,.demo{grid-template-columns:1fr}
+  .demo{max-width:21rem}
 }
 </style>
 </head>
@@ -140,6 +153,14 @@ footer{color:var(--soft);font-size:.9rem;padding-bottom:3rem}
         <h3>Extendability of 1-Decomposable Complexes</h3>
         <p>Presenting author, JMM, PME Poster Session. Joint work with Rhea Ghosal, Melody Han, Benjamin Keller, Scarlett Kerr, Justin Liu, SuHo Oh and Chloe Weng.</p>
         <ul class="links"><li><a href="https://meetings.ams.org/math/jmm2026/meetingapp.cgi/Paper/53212">JMM 2026 abstract</a></li><li><a href="https://arxiv.org/abs/2508.04555">arXiv:2508.04555</a></li></ul>
+        <figure class="demo">
+          <svg id="dec" viewBox="0 0 340 260" role="img" aria-label="Eight triangles glued together, with the vertices and edges that can be removed highlighted"></svg>
+          <div>
+            <figcaption>This complex is 1-decomposable: removing one vertex or edge at a time, with every triangle that contains it, can take it down to a single triangle. Pick a highlighted vertex or edge. The paper goes the other way, adding facets one at a time while keeping this property.</figcaption>
+            <p class="status" id="dstat" aria-live="polite"></p>
+            <button id="dstep" type="button">Next step</button><button id="dreset" type="button">Start over</button>
+          </div>
+        </figure>
       </div>
     </div>
 
@@ -247,6 +268,82 @@ function show(i){
 }
 document.getElementById("next").onclick=()=>show((cur+5)%edges.length);
 show(0);
+
+// 1-decomposable complexes (Provan and Billera). A pure 2-dimensional complex is
+// 1-decomposable if it is one triangle, or some vertex or edge f satisfies:
+//  - the faces not containing f form a pure 2-dimensional 1-decomposable complex, and
+//  - the link of f is 1-decomposable (for a vertex: a connected graph; for an edge: always).
+const dec=(()=>{
+  const P=[[60,60],[170,25],[285,60],[310,165],[175,235],[35,170],[125,130],[215,130]];
+  const T=[[0,1,6],[1,6,7],[1,2,7],[2,3,7],[3,4,7],[4,6,7],[4,5,6],[0,5,6]];
+  const E=[];T.forEach(([a,b,c])=>[[a,b],[a,c],[b,c]].forEach(e=>{if(!E.some(x=>x+""===e+""))E.push(e)}));
+  const F=[...E,...P.map((_,i)=>[i])], ALL=(1<<T.length)-1;
+  const has=(t,f)=>f.every(v=>t.includes(v)), tris=m=>T.filter((_,i)=>m>>i&1);
+  const inUse=(m,f)=>tris(m).some(t=>has(t,f));
+  const cut=(m,f)=>T.reduce((k,t,i)=>has(t,f)?k&~(1<<i):k,m);
+  function linkOk(m,f){
+    if(f.length===2)return true;
+    const L=tris(m).filter(t=>has(t,f)).map(t=>t.filter(v=>v!==f[0]));
+    const seen=new Set(L[0]);
+    for(let go=true;go;){go=false;L.forEach(e=>{if(e.some(v=>seen.has(v))&&!e.every(v=>seen.has(v))){e.forEach(v=>seen.add(v));go=true}})}
+    return L.every(e=>seen.has(e[0]));
+  }
+  function why(m,f){ // "" if f can be removed, otherwise the reason it cannot
+    const k=cut(m,f);
+    if(!k)return "it is in every remaining triangle";
+    if(F.some(g=>inUse(m,g)&&!has(g,f)&&!inUse(k,g)))return "it would leave a loose vertex or edge that is in no triangle";
+    if(!linkOk(m,f))return "the triangles around it are not all connected";
+    return ok(k)?"":"what is left would no longer be 1-decomposable";
+  }
+  const memo={};
+  function ok(m){
+    if(m in memo)return memo[m];
+    return memo[m]=(m&(m-1))===0?m!==0:F.some(f=>inUse(m,f)&&!why(m,f));
+  }
+  const box=document.getElementById("dec"), stat=document.getElementById("dstat"), step=document.getElementById("dstep");
+  const put=(tag,at)=>{const n=document.createElementNS(NS,tag);for(const k in at)n.setAttribute(k,at[k]);box.append(n);return n};
+  const xy=([a,b])=>({x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1]});
+  const tEl=T.map(t=>put("polygon",{points:t.map(v=>P[v]).join(" "),class:"t"}));
+  const fEl=F.map(f=>f.length===2?put("line",{...xy(f),class:"de"}):put("circle",{cx:P[f[0]][0],cy:P[f[0]][1],r:7,class:"dv"}));
+  const hEl=F.map(f=>f.length===2?put("line",{...xy(f),class:"dhit","stroke-width":18}):put("circle",{cx:P[f[0]][0],cy:P[f[0]][1],r:15,class:"dhit"}));
+  let m=ALL;
+  const moves=()=>(m&(m-1))?F.map((_,i)=>i).filter(i=>inUse(m,F[i])&&!why(m,F[i])):[];
+  const name=f=>f.length===2?"edge":"vertex";
+  function preview(i){tEl.forEach((e,j)=>e.classList.toggle("out",i>=0&&(m>>j&1)===1&&has(T[j],F[i])))}
+  function draw(msg){
+    const can=moves(), n=tris(m).length;
+    tEl.forEach((e,i)=>e.style.display=m>>i&1?"":"none");
+    F.forEach((f,i)=>{
+      const live=inUse(m,f);
+      fEl[i].classList.toggle("gone",!live);
+      fEl[i].classList.toggle("ok",can.includes(i));
+      hEl[i].style.display=live&&n>1?"":"none";
+    });
+    preview(-1); step.disabled=n===1;
+    stat.textContent=msg||(n===1?"One triangle left, so the complex is fully decomposed.":n+" triangles left.");
+  }
+  function pick(i){
+    const f=F[i], no=why(m,f);
+    if(no)return draw("That "+name(f)+" can’t be removed: "+no+".");
+    const before=tris(m).length; m=cut(m,f);
+    const n=tris(m).length, d=before-n;
+    draw("Removed "+(f.length===2?"an edge":"a vertex")+" and "+d+(d===1?" triangle. ":" triangles. ")+(n===1?"One triangle left, so the complex is fully decomposed.":n+" left."));
+  }
+  hEl.forEach((h,i)=>{
+    h.addEventListener("pointerenter",()=>preview(why(m,F[i])?-1:i));
+    h.addEventListener("pointerleave",()=>preview(-1));
+    h.addEventListener("click",()=>pick(i));
+  });
+  // Take the smallest move, alternating edges and vertices where possible.
+  let last=1;
+  step.onclick=()=>{
+    const c=moves().sort((a,b)=>(F[a].length===last)-(F[b].length===last)||tris(cut(m,F[b])).length-tris(cut(m,F[a])).length);
+    if(c.length){last=F[c[0]].length;pick(c[0])}
+  };
+  document.getElementById("dreset").onclick=()=>{m=ALL;last=1;draw()};
+  draw();
+  return {F,T,ALL,why,ok,inUse,cut,get m(){return m}};
+})();
 </script>
 </body>
 </html>
